@@ -205,20 +205,27 @@
                         </c:otherwise>
                     </c:choose>
 
-                    <form method="post" action="<%= request.getContextPath() %>/add_to_cart_process">
+                    <form method="post" action="<%= request.getContextPath()%>/add_to_cart_process">
                         <input type="hidden" name="product_id" value="${productData.productId}" />
                         <p>Genre: <strong>${productData.genreId.genreName}</strong></p>
 
                         <div class="stock">Stock Quantity: <strong>${productData.quantity}</strong></div>
 
-                        <div class="quantity-box">
-                            Quantity:
-                            <button type="button" onclick="adjustQty(this)">-</button>
-                            <input type="number" name="quantity" id="qtyInput" value="1" min="1" max="${productData.quantity}" />
-                            <button type="button" onclick="adjustQty(this)">+</button>
-                        </div>
+                        <c:choose>
+                            <c:when test="${productData.quantity > 0}">
+                                <div class="quantity-box">
+                                    Quantity:
+                                    <button type="button" onclick="adjustQty(this)">-</button>
+                                    <input type="number" name="quantity" id="qtyInput" value="1" min="1" max="${productData.quantity}" />
+                                    <button type="button" onclick="adjustQty(this)">+</button>
+                                </div>
+                                <button type="submit" class="add-to-cart">Add to Cart</button>
+                            </c:when>
+                            <c:otherwise>
+                                <p class="out-of-stock" style="color: red; font-size: 24px; font-weight: bold;">Out of stock</p>
+                             </c:otherwise>
+                        </c:choose>
 
-                        <button type="submit" class="add-to-cart">Add to Cart</button>
                     </form>
                 </div>
             </div>
